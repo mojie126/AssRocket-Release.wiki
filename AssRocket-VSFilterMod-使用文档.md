@@ -555,14 +555,17 @@
 #### `\5img(<file>[,<xoffset>,<yoffset>])` - 特殊图像模式5
 拉伸缩放，图像会变形（MODE_5）
 - **参数**: 同 `\1img`
+- <img width="2930" height="1080" alt="ScreenShot_2025-11-05_120442_734" src="https://github.com/user-attachments/assets/6bd2c60e-3c15-4056-8314-58192299688f" />
 
 #### `\6img(<file>[,<xoffset>,<yoffset>])` - 特殊图像模式6
 等比例缩放，图像不会变形，适合歌词背景展示（MODE_6）
 - **参数**: 同 `\1img`
+- <img width="2990" height="1080" alt="ScreenShot_2025-11-04_170915_685" src="https://github.com/user-attachments/assets/42c1bf8e-50be-4250-b4ce-d8c9e84b2e9e" />
 
 #### `\7img(<file>[,<xoffset>,<yoffset>])` - 特殊图像模式7
 等比例缩放，图像不会变形，适合图像独立展示（MODE_7）
 - **参数**: 同 `\1img`
+- <img width="3038" height="1080" alt="ScreenShot_2025-11-05_161509_289" src="https://github.com/user-attachments/assets/392f7327-3e1a-42cf-9e73-71f7fc084b12" />
 
 ### 字体间距标签 (patch m001, vpatch v002)
 
