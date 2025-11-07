@@ -1131,16 +1131,23 @@ style.mod_grad.mode[0] = style.mod_grad.mode[1] = 1;
 | 阴影 | [`\xshad`](#xshaddepth---x轴阴影深度) | X轴阴影 | - |
 | 阴影 | [`\yshad`](#yshaddepth---y轴阴影深度) | Y轴阴影 | - |
 | 模糊 | [`\blur`](#blurstrength---高斯模糊) | 高斯模糊 | - |
+| 模糊 | [`\xblur`](#xblurstrength---x轴高斯模糊) | X轴高斯模糊 | - |
+| 模糊 | [`\yblur`](#yblurstrength---y轴高斯模糊) | Y轴高斯模糊 | - |
 | 模糊 | [`\be`](#bestrength---边缘模糊) | 边缘模糊 | - |
 | 裁剪 | [`\clip`](#clipx1y1x2y2---矩形裁剪) | 裁剪 | - |
 | 裁剪 | [`\iclip`](#iclipx1y1x2y2---反向矩形裁剪) | 反向裁剪 | - |
 | 卡拉OK | [`\k`](#kduration---标准卡拉ok) | 标准卡拉OK | - |
 | 卡拉OK | [`\kf`](#kduration-或-kfduration---填充卡拉ok), [`\K`](#kduration-或-kfduration---填充卡拉ok) | 填充卡拉OK | - |
 | 卡拉OK | [`\ko`](#koduration---边框卡拉ok) | 边框卡拉OK | - |
+| 卡拉OK | [`\kt`](#kttime---卡拉ok起始时间) | 卡拉OK起始时间 | - |
 | 动画 | [`\t`](#tt1t2acceltags---动画变换) | 动画变换 | - |
 | 动画 | [`\fad`](#fadt1t2---简单淡入淡出) | 淡入淡出 | - |
 | 动画 | [`\fade`](#fadea1a2a3t1t2t3t4---复杂淡入淡出) | 复杂淡入淡出 | - |
 | 绘图 | [`\p`](#pn---绘图模式) | 绘图模式（控制缩放） | - |
+| 绘图 | [`\pbo`](#pbooffset---绘图基线偏移) | 绘图基线偏移 | - |
+| 字体 | [`\fsc`](#fscpercent---统一缩放) | 统一缩放 | - |
+| 字体 | [`\fe`](#fecharset---字符集) | 字符集 | - |
+| 对齐 | [`\a`](#an---对齐方式传统) | 对齐方式（传统） | - |
 | 其他 | [`\r`](#rstyle---重置样式) | 重置样式 | - |
 | 其他 | [`\q`](#qn---换行样式) | 换行样式 | - |
 
@@ -1148,13 +1155,33 @@ style.mod_grad.mode[0] = style.mod_grad.mode[1] = 1;
 
 | 类别 | 标签 | 功能 | 补丁版本 |
 |------|------|------|----------|
-| 渐变 | [`\2vc`](#2vcc1c2c3c4---次要渐变颜色), [`\3vc`](#3vcc1c2c3c4---边框渐变颜色), [`\4vc`](#4vcc1c2c3c4---阴影渐变颜色) | 渐变颜色 | m004 |
-| 渐变 | [`\2va`](#2vaa1a2a3a4---次要渐变透明度), [`\3va`](#3vaa1a2a3a4---边框渐变透明度), [`\4va`](#4vaa1a2a3a4---阴影渐变透明度) | 渐变透明度 | m004 |
-| 图像 | [`\1-7img`](#1imgfilexoffsetyoffset---主要文字图像) | PNG纹理 | m010 |
-| 间距 | [`\fsvp`](#fsvppixels---垂直字符间距), [`\fshp`](#fshppixels---水平字符间距) | 字符间距 | m001, v002 |
-| 3D | [`\z`](#zdepth---z轴深度), [`\ortho`](#ortho01---正交投影-vpatch-v001) | Z轴/正交 | m002, v001 |
-| 随机 | [`\rnd`](#rndvalue---统一随机偏移), [`\rndx`](#rndxvalue---x轴随机偏移), [`\rndy`](#rndyvalue---y轴随机偏移), [`\rndz`](#rndzvalue---z轴随机偏移), [`\rnds`](#rndsseed---随机种子) | 随机偏移 | m003 |
-| 移动 | [`\mover`](#moverx1y1x2y2a1a2r1r2t1t2---径向移动), [`\moves3`](#moves3x1y1x2y2x3y3t1t2---二次样条移动), [`\moves4`](#moves4x1y1x2y2x3y3x4y4t1t2---三次样条移动) | 扩展移动 | m005 |
+| 渐变颜色 | [`\1vc`](#1vcc1c2c3c4---主要渐变颜色) | 主要渐变颜色 | m004 |
+| 渐变颜色 | [`\2vc`](#2vcc1c2c3c4---次要渐变颜色) | 次要渐变颜色 | m004 |
+| 渐变颜色 | [`\3vc`](#3vcc1c2c3c4---边框渐变颜色) | 边框渐变颜色 | m004 |
+| 渐变颜色 | [`\4vc`](#4vcc1c2c3c4---阴影渐变颜色) | 阴影渐变颜色 | m004 |
+| 渐变透明度 | [`\1va`](#1vaa1a2a3a4---主要渐变透明度) | 主要渐变透明度 | m004 |
+| 渐变透明度 | [`\2va`](#2vaa1a2a3a4---次要渐变透明度) | 次要渐变透明度 | m004 |
+| 渐变透明度 | [`\3va`](#3vaa1a2a3a4---边框渐变透明度) | 边框渐变透明度 | m004 |
+| 渐变透明度 | [`\4va`](#4vaa1a2a3a4---阴影渐变透明度) | 阴影渐变透明度 | m004 |
+| 图像 | [`\1img`](#1imgfilexoffsetyoffset---主要文字图像) | 主要文字图像 | m010 |
+| 图像 | [`\2img`](#2imgfilexoffsetyoffset---次要文字图像) | 次要文字图像 | m010 |
+| 图像 | [`\3img`](#3imgfilexoffsetyoffset---边框图像) | 边框图像 | m010 |
+| 图像 | [`\4img`](#4imgfilexoffsetyoffset---阴影图像) | 阴影图像 | m010 |
+| 图像 | [`\5img`](#5imgfilexoffsetyoffset---特殊图像模式5) | 特殊图像模式5 | m010 |
+| 图像 | [`\6img`](#6imgfilexoffsetyoffset---特殊图像模式6) | 特殊图像模式6 | m010 |
+| 图像 | [`\7img`](#7imgfilexoffsetyoffset---特殊图像模式7) | 特殊图像模式7 | m010 |
+| 间距 | [`\fsvp`](#fsvppixels---垂直字符间距) | 垂直字符间距 | m001 |
+| 间距 | [`\fshp`](#fshppixels---水平字符间距) | 水平字符间距 | v002 |
+| 3D | [`\z`](#zdepth---z轴深度) | Z轴深度 | m002 |
+| 3D | [`\ortho`](#ortho01---正交投影-vpatch-v001) | 正交投影 | v001 |
+| 随机 | [`\rnd`](#rndvalue---统一随机偏移) | 统一随机偏移 | m003 |
+| 随机 | [`\rndx`](#rndxvalue---x轴随机偏移) | X轴随机偏移 | m003 |
+| 随机 | [`\rndy`](#rndyvalue---y轴随机偏移) | Y轴随机偏移 | m003 |
+| 随机 | [`\rndz`](#rndzvalue---z轴随机偏移) | Z轴随机偏移 | m003 |
+| 随机 | [`\rnds`](#rndsseed---随机种子) | 随机种子 | m003 |
+| 移动 | [`\mover`](#moverx1y1x2y2a1a2r1r2t1t2---径向移动) | 径向移动 | m005 |
+| 移动 | [`\moves3`](#moves3x1y1x2y2x3y3t1t2---二次样条移动) | 二次样条移动 | m005 |
+| 移动 | [`\moves4`](#moves4x1y1x2y2x3y3x4y4t1t2---三次样条移动) | 三次样条移动 | m005 |
 | 裁剪 | [`\movevc`](#movevcx1y1x2y2t1t2---移动矢量裁剪) | 移动矢量裁剪 | m006 |
 | 旋转 | [`\frs`](#frsangle---符号旋转) | 符号旋转 | m007 |
 | 变形 | [`\distort`](#distortx1y1x2y2x3y3---扭曲变形) | 扭曲变形 | m008 |
