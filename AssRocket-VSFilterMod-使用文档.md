@@ -1,5 +1,7 @@
 # VSFilterMod 字幕标签使用文档
 
+> **更新日期**: 2026-04-19
+
 > 📖 **使用提示**: 
 > - 点击目录可快速跳转到对应章节
 > - 点击速查表中的标签可跳转到详细说明
@@ -349,6 +351,19 @@
 - **参数**: 时间（厘秒）
 - **示例**: `\kt0`
 
+#### `\kk(<charcount>[,<d1>[,<d2>...]])` - 打字机效果
+按字符延时显示后续文本
+- **参数**:
+  - `charcount`: 受控字符数
+  - `d1...`: 每个字符的显示间隔（厘秒），空参数默认 `100`
+- **示例**:
+  - `\kk(5)`：后续 5 个字符按 1 秒间隔依次显示
+  - `\kk(5,150,,200)`：第 1 个字符 150cs，第 2 个字符默认 100cs，第 3 个字符 200cs
+- **说明**:
+  - `\h` 会计入 `charcount`
+  - `\N` / `\n` 不计入 `charcount`
+  - 超出 `charcount` 的剩余文本，会在最后一个受控字符显示时一起出现
+
 [⬆ 返回目录](#目录)
 
 ---
@@ -693,7 +708,7 @@
 
 ### 混合模式标签 (vpatch v003)
 
-#### `\blend<mode>` - 混合模式
+#### `\blend<mode>` - 混合模式（已弃用）
 设置图层混合模式
 - **参数**: 
   - 0 或 "normal" = 正常
@@ -1002,7 +1017,7 @@ style.mod_grad.mode[0] = style.mod_grad.mode[1] = 1;
 - 抖动效果：`\jitter`
 - 符号旋转：`\frs`
 - 间距控制：`\fsvp`、`\fshp`
-- 混合模式：`\blend`
+- 混合模式（已弃用）：`\blend`
 - Lua动画：`\lua`
 
 ### 兼容性建议
@@ -1143,6 +1158,7 @@ style.mod_grad.mode[0] = style.mod_grad.mode[1] = 1;
 | 卡拉OK | [`\kf`](#kduration-或-kfduration---填充卡拉ok), [`\K`](#kduration-或-kfduration---填充卡拉ok) | 填充卡拉OK | - |
 | 卡拉OK | [`\ko`](#koduration---边框卡拉ok) | 边框卡拉OK | - |
 | 卡拉OK | [`\kt`](#kttime---卡拉ok起始时间) | 卡拉OK起始时间 | - |
+| 卡拉OK | [`\kk`](#kkcharcountd1d2---打字机效果) | 逐字延时显示 | VSFilterMod扩展 |
 | 动画 | [`\t`](#tt1t2acceltags---动画变换) | 动画变换 | - |
 | 动画 | [`\fad`](#fadt1t2---简单淡入淡出) | 淡入淡出 | - |
 | 动画 | [`\fade`](#fadea1a2a3t1t2t3t4---复杂淡入淡出) | 复杂淡入淡出 | - |
@@ -1190,14 +1206,12 @@ style.mod_grad.mode[0] = style.mod_grad.mode[1] = 1;
 | 变形 | [`\distort`](#distortx1y1x2y2x3y3---扭曲变形) | 扭曲变形 | m008 |
 | 特效 | [`\jitter`](#jitterleftrightupdownperiodseed---抖动效果) | 抖动效果 | m011 |
 | 脚本 | [`\lua`](#luafunctionargs---lua脚本动画) | Lua动画 | m012 |
-| 混合 | [`\blend`](#blendmode---混合模式) | 混合模式 | v003 |
+| 混合 | [`\blend`](#blendmode---混合模式) | 混合模式（已弃用） | v003 |
 
 ---
 
-## 文档版本
+## 文档信息
 
-- **版本**: 1.0
-- **更新日期**: 2025.11.07
 - **适用于**: VSFilterMod (AssRocket专用修改版)
 - **基于**: VSFilterMod源码分析
 - **修改作者**: sgnB
